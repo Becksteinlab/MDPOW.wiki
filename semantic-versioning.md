@@ -11,3 +11,4 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
 
 Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
 
+As an exception to Rule 1 we note that as long as MAJOR == 0, even changes in MINOR can introduce incompatible API changes.
