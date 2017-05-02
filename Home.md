@@ -5,3 +5,4 @@ MDPOW is a package based on GromacsWrapper that automates solvation free energy 
 
 # For Developers
 * [[Developer Guide]]
+* [[Release Guide]]
