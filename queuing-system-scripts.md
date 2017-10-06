@@ -1,5 +1,7 @@
 If you provide queuing system template scripts to MDPOW it can write scripts to submit jobs to your queuing system. Because machines are very idiosyncratic, no such templates are shipped with MDPOW. This page shows some examples used in the Becksteinlab.
 
+For background see GromacsWrapper's [gromacs.qsub](http://gromacswrapper.readthedocs.io/en/latest/gromacs/blocks/qsub.html) documentation.
+
 # Gridengine
 
 ## Job array
