@@ -5,8 +5,7 @@ Making a new release of MDPOW:
 2. finalize **CHANGES**
    - release date
    - check completeness
-3. set `RELEASE = True` in `mdpow/version.py`
-4. commit changes to develop and wait for Travis CI to pass
+4. commit changes to develop and wait for CI to pass
 
 # On master
 5. merge develop into master
@@ -35,6 +34,10 @@ For background see the [Python Packaging User Guide : Uploading your project to 
 10. Optional: create detached signatures to [sign the packages](https://packaging.python.org/distributing/#upload-your-distributions):
     ```
     ls dist/MDPOW-*.{tar.gz,whl} | xargs -I% gpg --detach-sign -a %
+    ```
+11. Check
+    ```
+    twine check dist/*
     ```
 11. Upload distribution to PyPi
     ```
