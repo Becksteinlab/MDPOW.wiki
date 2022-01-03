@@ -4,7 +4,7 @@
 * use the issue tracker for any bugs, enhancements, or other discussion
 
 # Releases
-Releases are created from the *master* branch and tagged.
+Releases are created from the *master* branch and tagged. See [[Release-Guide]] for details.
 
 ## Release numbering
 We are using [[semantic versioning]] for releases.
