@@ -18,7 +18,7 @@ Deployment is automated via GHA. GitHub is registered as trusted in PyP and test
    The tag will automatically trigger the TestPyPi deployment action and the release will show up in https://test.pypi.org/project/MDPOW/.
 7. [Test the release](https://packaging.python.org/en/latest/guides/using-testpypi/#using-testpypi-with-pip) 
    ```
-   mamba create -n mdpowtest python=3.12 pytest gromacs
+   mamba create -n mdpowtest python=3.12 pytest gromacs cairosvg
    mamba activate mdpowtest
    pip install pybol
    pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ MDPOW
