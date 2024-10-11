@@ -1,48 +1,31 @@
 Making a new release of MDPOW:
 
-# On develop
+We make releases from develop (master is retired, eventually we'll rename develop into main):
+
+# Deployment to PyPi
+Deployment is automated via GHA. GitHub is registered as trusted in PyP and testPyPi.
+
 1. make sure that all issues for the mile stone have been addressed
 2. finalize **CHANGES**
    - release date
    - check completeness
 4. commit changes to develop and wait for CI to pass
-
-# On master
-5. merge develop into master
-   ```
-   git checkout master
-   git merge develop
-   ```
-6. Tag the release on master
+6. Tag the release 
    ```
    git tag -m "Release X.Y.Z" release-x.y.z
-   ```
-7. Push master
-   ```
-   git push
    git push --tags
    ```
-8. [Create a release on GitHub](https://github.com/Becksteinlab/MDPOW/releases) from the tagged commit. Add notes, i.e., a condensed summary of `CHANGES` and typically a link to the `CHANGES` of the tagged release.
-
-# PyPi
-For background see the [Python Packaging User Guide : Uploading your project to PyPi](https://packaging.python.org/distributing/#uploading-your-project-to-pypi). Interaction with PyPi is handled by [twine](https://pypi.python.org/pypi/twine) (which needs to be installed).
-
-9. Create [distribution packages](https://packaging.python.org/distributing/#packaging-your-project)
+   The tag will automatically trigger the TestPyPi deployment action and the release will show up in https://test.pypi.org/project/MDPOW/.
+7. [Test the release](https://packaging.python.org/en/latest/guides/using-testpypi/#using-testpypi-with-pip) 
    ```
-   python setup.py build sdist bdist_wheel
+   mamba create -n mdpowtest python=3.12 pytest gromacs
+   mamba activate mdpowtest
+   pip install pybol
+   pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ MDPOW
+   pytest --pyargs mdpow
    ```
-10. Optional: create detached signatures to [sign the packages](https://packaging.python.org/distributing/#upload-your-distributions):
-    ```
-    ls dist/MDPOW-*.{tar.gz,whl} | xargs -I% gpg --detach-sign -a %
-    ```
-11. Check
-    ```
-    twine check dist/*
-    ```
-11. Upload distribution to PyPi
-    ```
-    twine upload dist/*
-    ```
+8. [Create a release on GitHub](https://github.com/Becksteinlab/MDPOW/releases) from the tagged commit. Add notes, i.e., a condensed summary of `CHANGES` and typically a link to the `CHANGES` of the tagged release. Push as an announcement.
+
 
 # Finalize
 
